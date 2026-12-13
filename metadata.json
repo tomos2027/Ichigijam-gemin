@@ -1,0 +1,8 @@
+{
+  "name": "IchigoJam AI Studio",
+  "description": "Gemini AIを使ってIchigoJam BASIC 1.6.1 / RP2040Zeroのプログラムを自動生成・検証・ブラウザ実行・Web Serial実機転送できる統合開発スタジオ。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
