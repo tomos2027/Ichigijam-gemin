@@ -21,10 +21,35 @@ AI機能を利用するには、利用者自身のGemini APIキーが必要で�
 
 ### Google AI Studio Buildで使う（推奨）
 
-1. Google AI StudioのBuild画面から、[GitHubリポジトリ](https://github.com/tomos2027/Ichigijam-gemin)をインポートします。
-2. プロジェクトを開き、**Settings > Secrets**を開きます。
-3. `GEMINI_API_KEY`に自分のGemini APIキーを設定します。
-4. プレビューを起動すると、そのまま利用できます。
+Googleアカウントでログインすれば、Node.jsをインストールせず、ブラウザだけで利用できます。
+
+#### 1. GitHubリポジトリをインポートする
+
+1. [Google AI Studio Build](https://aistudio.google.com/apps)を開き、Googleアカウントでログインします。
+2. プロンプト入力欄の**Add files（＋アイコン）**から、**Import from GitHub**を選択します。
+3. GitHubとの連携を求められた場合は、画面の指示に従ってGitHubアカウントを認可します。
+4. インポートするリポジトリとして、**[tomos2027/Ichigijam-gemin](https://github.com/tomos2027/Ichigijam-gemin)**を選択します。
+5. インポートが完了したら、プロジェクトを開きます。
+
+#### 2. Gemini APIキーを確認・設定する
+
+1. プロジェクトの**Settings > Secrets**を開き、`GEMINI_API_KEY`が登録されているか確認します。Gemini APIを使用するWebアプリでは、AI StudioがAPIキーを自動的に設定する場合があります。
+2. 登録されていない場合は、次の内容でSecretを追加します。
+   - **名前**：`GEMINI_API_KEY`（大文字・小文字も含めて完全一致させます）
+   - **値**：利用者自身のGemini APIキー
+3. APIキーをまだ取得していない場合は、[Google AI StudioのAPI Keysページ](https://aistudio.google.com/apikey)で作成・確認できます。
+4. Secretを保存し、プレビューを起動します。すでに起動している場合は、設定を反映するために再起動します。
+
+> **重要：** APIキーは、チャット欄やソースコードには入力せず、必ず**Secrets**に設定してください。
+
+#### 3. 動作を確認する
+
+1. アプリのプレビューが表示されたら、プロンプト入力欄に「LEDを1秒ごとに点滅させるプログラムを作って」などと入力します。
+2. **「AIで生成」**をクリックし、IchigoJam BASICコードが生成されることを確認します。
+3. **「ブラウザでRUN」**をクリックすると、実機がなくても生成したプログラムの動作を確認できます。
+4. 実機へ転送する場合は、下記の実機接続に関する注意事項も確認してください。
+
+APIキーのエラーが表示される場合は、Secretの名前が`GEMINI_API_KEY`と完全一致しているか、APIキーが正しいかを確認し、Secretsを保存してからプレビューを再起動してください。
 
 ### ローカルPC / サーバーで使う
 
